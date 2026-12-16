@@ -80,6 +80,7 @@ function ProductCard({ product }: { product: ProductItem }) {
           src={product.image}
           alt={product.imageAlt}
           fill
+          loading="eager"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
         />
