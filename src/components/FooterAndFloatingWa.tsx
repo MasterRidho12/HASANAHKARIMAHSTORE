@@ -11,13 +11,13 @@ export function FooterAndFloatingWa() {
             {/* Brand */}
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-xl bg-white px-2 py-1 shadow-xs">
+                <div className="rounded-full bg-white p-1 shadow-xs">
                   <Image
-                    src="/images/logo-miss-cimory.png"
+                    src="/images/logo-hk.png"
                     alt="Logo Hasanah Karimah Store"
-                    width={240}
-                    height={207}
-                    className="h-8 w-auto object-contain"
+                    width={256}
+                    height={256}
+                    className="h-9 w-9 object-contain"
                   />
                 </div>
                 <span className="font-extrabold tracking-tight text-sm leading-tight">

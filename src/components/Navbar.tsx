@@ -41,12 +41,12 @@ export function Navbar() {
           className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
         >
           <Image
-            src="/images/logo-miss-cimory.png"
+            src="/images/logo-hk.png"
             alt="Logo Resmi Hasanah Karimah Store"
-            width={240}
-            height={207}
+            width={256}
+            height={256}
             priority
-            className="h-10 w-auto sm:h-11 object-contain transition-transform duration-200 group-hover:scale-105"
+            className="h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-200 group-hover:scale-105"
           />
           <span className="flex flex-col leading-[1.12] font-extrabold tracking-tight text-[#163A5F] text-[11px] sm:text-[13px]">
             <span>HASANAH</span>
