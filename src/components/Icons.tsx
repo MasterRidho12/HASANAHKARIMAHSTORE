@@ -1,45 +1,5 @@
 import React from "react";
 
-export function CowLogoIcon({ className = "w-9 h-9" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Cute rounded badge circle */}
-      <circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#163A5F" strokeWidth="2.5" />
-      {/* Ears */}
-      <ellipse cx="14" cy="24" rx="7" ry="4.5" transform="rotate(-18 14 24)" fill="#FFFFFF" stroke="#163A5F" strokeWidth="2.5" />
-      <ellipse cx="14" cy="24" rx="3.5" ry="2" transform="rotate(-18 14 24)" fill="#F9A8D4" />
-      <ellipse cx="50" cy="24" rx="7" ry="4.5" transform="rotate(18 50 24)" fill="#FFFFFF" stroke="#163A5F" strokeWidth="2.5" />
-      <ellipse cx="50" cy="24" rx="3.5" ry="2" transform="rotate(18 50 24)" fill="#F9A8D4" />
-      {/* Horns */}
-      <path d="M21 16C19.5 11.5 22 8.5 25 10.5C26 11.2 26.2 13.2 25.5 15.5" fill="#FDE68A" stroke="#163A5F" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M43 16C44.5 11.5 42 8.5 39 10.5C38 11.2 37.8 13.2 38.5 15.5" fill="#FDE68A" stroke="#163A5F" strokeWidth="2.2" strokeLinecap="round" />
-      {/* Head */}
-      <rect x="17" y="15" width="30" height="33" rx="14" fill="#FFFFFF" stroke="#163A5F" strokeWidth="2.5" />
-      {/* Cute cow spots */}
-      <path d="M18 22C21.5 20 25 22.5 24 27C23.2 30.5 19.5 31 17.5 29.5C17.2 27 17.3 24 18 22Z" fill="#163A5F" />
-      <circle cx="41" cy="21" r="3.5" fill="#163A5F" />
-      {/* Eyes */}
-      <circle cx="25.5" cy="29.5" r="2.5" fill="#163A5F" />
-      <circle cx="24.8" cy="28.7" r="0.8" fill="#FFFFFF" />
-      <circle cx="38.5" cy="29.5" r="2.5" fill="#163A5F" />
-      <circle cx="37.8" cy="28.7" r="0.8" fill="#FFFFFF" />
-      {/* Snout */}
-      <rect x="19" y="34.5" width="26" height="14.5" rx="7.25" fill="#FBCFE8" stroke="#163A5F" strokeWidth="2.2" />
-      {/* Nostrils */}
-      <circle cx="26.5" cy="40.5" r="1.7" fill="#163A5F" />
-      <circle cx="37.5" cy="40.5" r="1.7" fill="#163A5F" />
-      {/* Smile */}
-      <path d="M28.5 44.5C30.2 46 33.8 46 35.5 44.5" stroke="#163A5F" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg

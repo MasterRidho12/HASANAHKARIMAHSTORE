@@ -17,25 +17,12 @@ export interface ProductItem {
   subtitle: string;
   badge: string;
   badgeTone: "hot" | "fresh" | "best";
-  rating: string;
-  soldText: string;
   variants: string[];
   image: string;
   imageAlt: string;
   imageBgClass: string;
   tiers: PriceTier[];
-}
-
-export interface BundleItem {
-  id: string;
-  name: string;
-  tag: string;
-  description: string;
-  contents: string[];
-  originalPrice: number;
-  price: number;
-  savings: number;
-  highlight?: boolean;
+  priceInquiryNote?: string;
 }
 
 export interface TestimonialItem {
@@ -45,7 +32,6 @@ export interface TestimonialItem {
   role: string;
   area: string;
   quote: string;
-  ordered: string;
 }
 
 export interface FaqItem {
@@ -84,43 +70,40 @@ export const STORE_INFO = {
 export const NAV_LINKS = [
   { id: "beranda", label: "Beranda", href: "#beranda" },
   { id: "katalog", label: "Katalog", href: "#katalog" },
-  { id: "paket-hemat", label: "Paket Hemat", href: "#paket-hemat" },
   { id: "keunggulan", label: "Keunggulan", href: "#keunggulan" },
+  { id: "cara-order", label: "Cara Order", href: "#cara-order" },
   { id: "testimoni", label: "Testimoni", href: "#testimoni" },
   { id: "lokasi", label: "Lokasi", href: "#lokasi" },
 ];
 
 export const PRODUCTS: ProductItem[] = [
   {
-    id: "cimory-yogurt-stick",
+    id: "yogurt-stick",
     category: "cimory",
-    name: "Cimory Yogurt Stick (All Varian)",
-    subtitle:
-      "Yogurt stik dingin favorit anak & keluarga, tekstur creamy segar — bisa pilih atau mix semua rasa.",
-    badge: "Terlaris #1",
+    name: "Yogurt Stick",
+    subtitle: "Tersedia 6 pilihan varian rasa segar — beli per pack atau dus lebih hemat.",
+    badge: "Ecer & Dus",
     badgeTone: "hot",
-    rating: "4.9",
-    soldText: "1.400+ pack terjual",
     variants: [
-      "Mix All Varian",
+      "Original",
+      "Peach",
       "Strawberry",
       "Blueberry",
-      "Mango",
-      "Peach & Original",
+      "Brown Sugar",
+      "Mangga",
     ],
-    image: "/images/product-cimory-sticks.jpg",
-    imageAlt:
-      "Cimory Yogurt Stick semua varian rasa dengan percikan susu segar",
-    imageBgClass: "bg-[#E9F4FC]",
+    image: "/images/client-yogurt-stick.jpg",
+    imageAlt: "Cimory Yogurt Stick berbagai varian rasa",
+    imageBgClass: "bg-[#EDF6FD]",
     tiers: [
       {
-        id: "cimory-1-pack",
-        label: "1 Pack (25 pcs)",
+        id: "stick-pack",
+        label: "1 Pack",
         price: 55000,
         priceText: "Rp 55.000",
       },
       {
-        id: "cimory-2-pack",
+        id: "stick-2-pack",
         label: "2 Pack",
         price: 105000,
         priceText: "Rp 105.000",
@@ -129,290 +112,184 @@ export const PRODUCTS: ProductItem[] = [
         noteTone: "savings",
       },
       {
-        id: "cimory-1-dus",
-        label: "1 Dus (4 Pack)",
-        price: 205000,
-        priceText: "Rp 205.000",
-        savings: 15000,
-        note: "Harga Grosir",
+        id: "stick-dus",
+        label: "1 Dus",
+        price: 195000,
+        priceText: "Rp 195.000",
+        note: "Harga Dus",
         noteTone: "wholesale",
       },
     ],
   },
   {
-    id: "kanzler-sosis",
+    id: "uht-milk-250ml",
+    category: "cimory",
+    name: "UHT Milk 250ml",
+    subtitle: "Susu UHT Cimory 250ml kemasan dus isi 24 pcs dengan 12 pilihan rasa lengkap.",
+    badge: "Dus 24 Pcs",
+    badgeTone: "fresh",
+    variants: [
+      "Chocolate",
+      "Matcha",
+      "Cashew",
+      "Bebas Laktosa",
+      "Marie regal",
+      "Choco malt",
+      "Strawberry",
+      "Hazelnut",
+      "Chocolate tiramisu",
+      "Blueberry",
+      "Almond",
+      "Salted Caramel",
+    ],
+    image: "/images/client-uht-milk.jpg",
+    imageAlt: "Cimory UHT Milk 250ml",
+    imageBgClass: "bg-[#EDF6FD]",
+    tiers: [
+      {
+        id: "uht-dus-24",
+        label: "1 Dus (24 pcs)",
+        price: 135000,
+        priceText: "Rp 135.000",
+        note: "Harga Dus",
+        noteTone: "wholesale",
+      },
+    ],
+  },
+  {
+    id: "yogurt-squeeze-120gr",
+    category: "cimory",
+    name: "Yogurt Squeeze 120gr",
+    subtitle: "Kemasan pouch praktis 120gr dalam 1 dus isi 24 pcs — pilihan rasa terlengkap.",
+    badge: "Dus 24 Pcs",
+    badgeTone: "fresh",
+    variants: [
+      "Original",
+      "Honey",
+      "Brown Sugar",
+      "Strawberry",
+      "Aloe Vera",
+      "Taro",
+      "Blueberry",
+      "Black Sticky Rice",
+      "Thai Tea",
+      "Peach",
+      "Mango Sticky Rice",
+    ],
+    image: "/images/client-yogurt-squeeze.jpg",
+    imageAlt: "Cimory Yogurt Squeeze 120gr",
+    imageBgClass: "bg-[#EDF6FD]",
+    tiers: [
+      {
+        id: "squeeze-dus-24",
+        label: "1 Dus (24 pcs)",
+        price: 195000,
+        priceText: "Rp 195.000",
+        note: "Harga Dus",
+        noteTone: "wholesale",
+      },
+    ],
+  },
+  {
+    id: "mini-yogurt-65ml",
+    category: "cimory",
+    name: "Mini Yogurt 65ml",
+    subtitle: "Botol mini 65ml yang praktis untuk anak-anak — tersedia varian Strawberry & Blueberry.",
+    badge: "Tanya Harga",
+    badgeTone: "fresh",
+    variants: ["Strawberry", "Blueberry"],
+    image: "/images/client-mini-yogurt.jpg",
+    imageAlt: "Cimory Mini Yogurt 65ml",
+    imageBgClass: "bg-[#EDF6FD]",
+    tiers: [],
+    priceInquiryNote:
+      "Cek harga & ketersediaan stok terbaru langsung dengan Admin via WhatsApp.",
+  },
+  {
+    id: "yogurt-drink-240ml",
+    category: "cimory",
+    name: "Yogurt Drink 240ml",
+    subtitle: "Minuman yogurt botol 240ml kemasan dus isi 24 pcs dengan 11 pilihan rasa buah segar.",
+    badge: "Dus 24 Pcs",
+    badgeTone: "fresh",
+    variants: [
+      "Original",
+      "Mango",
+      "Tropical Fruit",
+      "Strawberry",
+      "Lychee",
+      "Banana",
+      "Blueberry",
+      "Mixfruit",
+      "Aloe Vera",
+      "Grape",
+      "Mixed berry",
+    ],
+    image: "/images/client-yogurt-drink.jpg",
+    imageAlt: "Cimory Yogurt Drink 240ml",
+    imageBgClass: "bg-[#EDF6FD]",
+    tiers: [
+      {
+        id: "drink-dus-24",
+        label: "1 Dus (24 pcs)",
+        price: 160000,
+        priceText: "Rp 160.000",
+        note: "Harga Dus",
+        noteTone: "wholesale",
+      },
+    ],
+  },
+  {
+    id: "sosis-kanzler-singles",
     category: "kanzler",
-    name: "Kanzler Sosis (Singles / Pack)",
-    subtitle:
-      "Sosis premium daging padat juicy siap santap atau panggang — praktis untuk bekal, camilan, dan jualan.",
+    name: "Sosis Kanzler Singles",
+    subtitle: "Sosis Kanzler siap santap — tersedia paket ecer per pack, 5 pack, hingga harga 1 dus.",
     badge: "Best Seller",
     badgeTone: "best",
-    rating: "4.9",
-    soldText: "1.100+ pack terjual",
-    variants: ["Mix Best Seller", "Original", "Keju", "Hot", "Mini"],
-    image: "/images/product-kanzler-sosis.jpg",
-    imageAlt: "Kanzler Sosis Singles dan Cocktail kemasan rapi",
-    imageBgClass: "bg-[#F3EFEA]",
+    variants: ["Original", "Hot", "Gochujang", "Keju", "Mini"],
+    image: "/images/client-sosis-kanzler.jpg",
+    imageAlt: "Sosis Kanzler Singles berbagai varian",
+    imageBgClass: "bg-[#F6F1EA]",
     tiers: [
       {
-        id: "kanzler-1-pack",
-        label: "1 Pack (12 pcs)",
-        price: 90000,
-        priceText: "Rp 90.000",
+        id: "sosis-pack",
+        label: "1 Pack",
+        price: 84000,
+        priceText: "Rp 84.000",
       },
       {
-        id: "kanzler-2-pack",
-        label: "2 Pack",
-        price: 175000,
-        priceText: "Rp 175.000",
+        id: "sosis-5-pack",
+        label: "5 Pack",
+        price: 415000,
+        priceText: "Rp 415.000",
         savings: 5000,
         note: "Hemat Rp 5.000",
         noteTone: "savings",
       },
       {
-        id: "kanzler-4-pack",
-        label: "4 Pack",
-        price: 340000,
-        priceText: "Rp 340.000",
-        savings: 20000,
-        note: "Hemat Rp 20.000",
-        noteTone: "savings",
-      },
-      {
-        id: "kanzler-1-dus",
-        label: "1 Dus (10 Pack)",
-        price: 830000,
-        priceText: "Rp 830.000",
-        savings: 70000,
-        note: "Harga Grosir",
+        id: "sosis-dus",
+        label: "1 Dus",
+        price: 820000,
+        priceText: "Rp 820.000",
+        note: "Harga Dus",
         noteTone: "wholesale",
       },
     ],
   },
   {
-    id: "cimory-yogurt-squeeze",
-    category: "cimory",
-    name: "Cimory Yogurt Squeeze 120g",
-    subtitle:
-      "Kemasan pouch praktis tinggal hisap, kaya probiotik & lembut di lidah — cocok untuk sarapan dan bekal.",
-    badge: "Favorit Keluarga",
-    badgeTone: "fresh",
-    rating: "4.9",
-    soldText: "780+ paket terjual",
-    variants: [
-      "Mix All Varian",
-      "Strawberry",
-      "Blueberry",
-      "Original",
-      "Peach & Honey",
-    ],
-    image: "/images/product-cimory-squeeze.jpg",
-    imageAlt: "Cimory Yogurt Squeeze 120g berbagai varian rasa",
-    imageBgClass: "bg-[#E9F4FC]",
-    tiers: [
-      {
-        id: "squeeze-6-pcs",
-        label: "6 Pcs (Mix Rasa)",
-        price: 54000,
-        priceText: "Rp 54.000",
-      },
-      {
-        id: "squeeze-12-pcs",
-        label: "12 Pcs (1 Lusin)",
-        price: 102000,
-        priceText: "Rp 102.000",
-        savings: 6000,
-        note: "Hemat Rp 6.000",
-        noteTone: "savings",
-      },
-      {
-        id: "squeeze-1-dus",
-        label: "1 Dus (24 Pcs)",
-        price: 198000,
-        priceText: "Rp 198.000",
-        savings: 18000,
-        note: "Harga Grosir",
-        noteTone: "wholesale",
-      },
-    ],
-  },
-  {
-    id: "cimory-uht-milk",
-    category: "cimory",
-    name: "Cimory UHT Milk 250ml",
-    subtitle:
-      "Susu segar UHT pilihan dengan rasa creamy kaya nutrisi — stok wajib di kulkas dan laris dijual kembali.",
-    badge: "Stok Fresh",
-    badgeTone: "fresh",
-    rating: "4.8",
-    soldText: "920+ dus terjual",
-    variants: [
-      "Mix Favorit",
-      "Cokelat",
-      "Matcha",
-      "Marie Biscuit",
-      "Strawberry & Almond",
-    ],
-    image: "/images/product-cimory-uht.jpg",
-    imageAlt: "Cimory UHT Milk 250ml berbagai varian rasa",
-    imageBgClass: "bg-[#E9F4FC]",
-    tiers: [
-      {
-        id: "uht-6-kotak",
-        label: "6 Kotak (Mix Rasa)",
-        price: 36000,
-        priceText: "Rp 36.000",
-      },
-      {
-        id: "uht-12-kotak",
-        label: "12 Kotak",
-        price: 69000,
-        priceText: "Rp 69.000",
-        savings: 3000,
-        note: "Hemat Rp 3.000",
-        noteTone: "savings",
-      },
-      {
-        id: "uht-1-dus",
-        label: "1 Dus (24 Kotak)",
-        price: 132000,
-        priceText: "Rp 132.000",
-        savings: 12000,
-        note: "Harga Grosir",
-        noteTone: "wholesale",
-      },
-    ],
-  },
-  {
-    id: "kanzler-crispy-nugget",
+    id: "bakso-kanzler-singles",
     category: "kanzler",
-    name: "Kanzler Crispy Chicken Nugget (450g)",
-    subtitle:
-      "Nugget ayam extra crispy dengan bubble crumb renyah di luar dan daging ayam tebal juicy di dalam.",
-    badge: "Extra Crispy",
-    badgeTone: "hot",
-    rating: "5.0",
-    soldText: "850+ pack terjual",
-    variants: ["Original Crispy", "Stick Crispy", "Spicy Crispy"],
-    image: "/images/product-kanzler-nugget.jpg",
-    imageAlt: "Kanzler Crispy Chicken Nugget 450g kemasan dan sajian renyah",
-    imageBgClass: "bg-[#F5F0E8]",
-    tiers: [
-      {
-        id: "nugget-1-pack",
-        label: "1 Pack (450g)",
-        price: 47000,
-        priceText: "Rp 47.000",
-      },
-      {
-        id: "nugget-2-pack",
-        label: "2 Pack",
-        price: 91000,
-        priceText: "Rp 91.000",
-        savings: 3000,
-        note: "Hemat Rp 3.000",
-        noteTone: "savings",
-      },
-      {
-        id: "nugget-1-dus",
-        label: "1 Dus (10 Pack)",
-        price: 440000,
-        priceText: "Rp 440.000",
-        savings: 30000,
-        note: "Harga Grosir",
-        noteTone: "wholesale",
-      },
-    ],
-  },
-  {
-    id: "kanzler-bakso-singles",
-    category: "kanzler",
-    name: "Kanzler Bakso Singles (Isi 12)",
-    subtitle:
-      "Bakso sapi premium siap makan tanpa perlu dimasak, kenyal berdaging — nikmat langsung santap atau topping mie.",
-    badge: "Lauk Praktis",
+    name: "Bakso Kanzler Singles",
+    subtitle: "Bakso Kanzler siap santap — tersedia varian Original, Keju, dan Hot.",
+    badge: "Tanya Harga",
     badgeTone: "best",
-    rating: "4.9",
-    soldText: "640+ pack terjual",
-    variants: ["Mix Ori & Keju", "Original", "Keju", "Hot"],
-    image: "/images/product-kanzler-bakso.jpg",
-    imageAlt: "Kanzler Bakso Singles siap santap dengan daging sapi pilihan",
-    imageBgClass: "bg-[#F5F0E8]",
-    tiers: [
-      {
-        id: "bakso-1-pack",
-        label: "1 Pack (12 pcs)",
-        price: 88000,
-        priceText: "Rp 88.000",
-      },
-      {
-        id: "bakso-2-pack",
-        label: "2 Pack",
-        price: 171000,
-        priceText: "Rp 171.000",
-        savings: 5000,
-        note: "Hemat Rp 5.000",
-        noteTone: "savings",
-      },
-      {
-        id: "bakso-1-dus",
-        label: "1 Dus (10 Pack)",
-        price: 815000,
-        priceText: "Rp 815.000",
-        savings: 65000,
-        note: "Harga Grosir",
-        noteTone: "wholesale",
-      },
-    ],
-  },
-];
-
-export const BUNDLES: BundleItem[] = [
-  {
-    id: "bundle-keluarga",
-    name: "Paket Stok Kulkas Keluarga",
-    tag: "Paling Diminati",
-    description:
-      "Kombinasi camilan sehat & lauk praktis untuk stok mingguan di rumah.",
-    contents: [
-      "1 Pack Cimory Yogurt Stick (25 pcs, Mix Varian)",
-      "1 Pack Kanzler Sosis Singles (12 pcs)",
-      "1 Pack Kanzler Crispy Chicken Nugget (450g)",
-    ],
-    originalPrice: 192000,
-    price: 182000,
-    savings: 10000,
-    highlight: true,
-  },
-  {
-    id: "bundle-reseller",
-    name: "Paket Usaha & Mitra Warung",
-    tag: "Cocok Reseller",
-    description:
-      "Modal ringan dengan margin menarik untuk warung, kantin, dan reseller rumahan.",
-    contents: [
-      "1 Dus Cimory Yogurt Stick (4 Pack / 100 pcs)",
-      "1 Dus Cimory UHT Milk 250ml (24 Kotak)",
-      "2 Pack Kanzler Sosis Singles (24 pcs)",
-    ],
-    originalPrice: 512000,
-    price: 495000,
-    savings: 17000,
-  },
-  {
-    id: "bundle-bekal",
-    name: "Paket Bekal Anak & Camilan",
-    tag: "Favorit Bunda",
-    description:
-      "Serba Cimory segar untuk bekal sekolah anak yang praktis dan bergizi.",
-    contents: [
-      "1 Pack Cimory Yogurt Stick (25 pcs)",
-      "6 Pcs Cimory Yogurt Squeeze 120g (Mix)",
-      "6 Kotak Cimory UHT Milk 250ml (Mix)",
-    ],
-    originalPrice: 145000,
-    price: 138000,
-    savings: 7000,
+    variants: ["Original", "Keju", "Hot"],
+    image: "/images/client-bakso-kanzler.jpg",
+    imageAlt: "Bakso Kanzler Singles Original, Keju, dan Hot",
+    imageBgClass: "bg-[#F6F1EA]",
+    tiers: [],
+    priceInquiryNote:
+      "Cek harga & ketersediaan stok terbaru langsung dengan Admin via WhatsApp.",
   },
 ];
 
@@ -424,8 +301,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Ibu Rumah Tangga",
     area: "Cilangkap, Depok",
     quote:
-      "Langganan ambil Cimory Yogurt Stick & Kanzler Nugget di sini. Expired selalu panjang, dikirim pakai ojol masih dingin segar, harganya jauh lebih hemat dari minimarket!",
-    ordered: "Paket Stok Kulkas Keluarga",
+      "Langganan ambil Yogurt Stick & UHT Milk 250ml di sini. Expired selalu panjang, dikirim pakai ojol masih dingin segar, harganya ramah banget di kantong.",
   },
   {
     id: "t2",
@@ -434,8 +310,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Pemilik Warung & Frozen",
     area: "Tapos, Depok",
     quote:
-      "Ambil grosiran 1 dus Cimory dan Kanzler Sosis setiap minggu. Adminnya ramah banget, fast respon di WA, stok varian lengkap dan bisa langsung ambil di tempat atau COD.",
-    ordered: "1 Dus Cimory Stick + 2 Pack Kanzler",
+      "Ambil dus-dusan Yogurt Drink 240ml dan Sosis Kanzler Singles setiap minggu. Adminnya fast respon di WA dan bisa langsung ambil di tempat atau COD.",
   },
   {
     id: "t3",
@@ -444,41 +319,40 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Reseller Rumahan",
     area: "Jatijajar, Depok",
     quote:
-      "Enaknya belanja di Hasanah Karimah Store bisa campur varian rasa sesuai pesanan pelanggan saya. Pengemasan rapi banget dan pengiriman cepat area Depok.",
-    ordered: "Paket Usaha & Mitra Warung",
+      "Enaknya belanja di Hasanah Karimah Store pilihan varian Cimory dan Kanzler Singles lengkap. Pengemasan rapi dan pengiriman cepat area Depok.",
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "Apakah pembelian 1 pack atau 1 dus bisa campur varian rasa?",
+    question: "Apakah stok varian rasa selalu lengkap sesuai daftar katalog?",
     answer:
-      "Bisa banget! Anda bebas memilih satu rasa favorit atau campur (mix) semua varian rasa yang ready stok hari ini. Cukup pilih opsi varian di katalog atau tulis catatan saat kirim pesanan ke WhatsApp.",
+      "Stok kami di-update setiap hari. Anda bisa pilih varian yang diinginkan di katalog lalu klik Pesan via WA atau Keranjang untuk konfirmasi ketersediaan varian hari ini dengan admin.",
   },
   {
     id: "faq-2",
     question: "Apakah produk dijamin original dan aman dikirim dalam kondisi dingin?",
     answer:
-      "100% produk original langsung dari distributor resmi Cimory & Kanzler dengan masa kedaluwarsa panjang. Pengiriman area Depok menggunakan Ojol Instan/Sameday atau kurir COD kami sehingga produk tetap segar sampai di rumah.",
+      "100% produk original langsung dari distributor resmi Cimory & Kanzler dengan masa kedaluwarsa panjang. Pengiriman area Depok menggunakan Ojol Instan/Sameday atau kurir COD kami sehingga produk tetap segar.",
   },
   {
     id: "faq-3",
     question: "Area mana saja yang bisa COD atau kirim cepat via Ojol?",
     answer:
-      "Kami melayani COD & kirim cepat area Cilangkap, Tapos, Jatijajar, Cimanggis, Sukmajaya, hingga Cibinong dan seluruh wilayah Kota Depok. Anda juga bisa datang langsung ke alamat toko kami di Kp. Nyencle.",
+      "Kami melayani COD & kirim cepat area Cilangkap, Tapos, Jatijajar, Cimanggis, Sukmajaya, hingga Cibinong dan seluruh wilayah Kota Depok. Anda juga bisa datang langsung ke toko di Kp. Nyencle.",
   },
   {
     id: "faq-4",
-    question: "Apakah melayani reseller warung, kantin, atau pembelian partai besar?",
+    question: "Bagaimana cara cek harga untuk produk yang bertanda Tanya Harga?",
     answer:
-      "Ya, kami sangat terbuka untuk mitra reseller, warung, kantin sekolah, maupun kebutuhan acara. Tersedia harga grosir khusus mulai dari pembelian 2 pack hingga per dus — makin banyak makin hemat!",
+      "Untuk Mini Yogurt 65ml dan Bakso Kanzler Singles, cukup pilih varian yang Anda mau lalu klik tombol Tanya Harga via WhatsApp. Pesan akan terisi otomatis dan admin langsung membalas info harga & stok terbarunya.",
   },
   {
     id: "faq-5",
     question: "Metode pembayaran apa saja yang tersedia?",
     answer:
-      "Anda bisa bayar via Transfer Bank, QRIS / E-Wallet, COD (bayar di tempat untuk area Depok tertentu), atau checkout aman menggunakan metode pembayaran di toko resmi Shopee kami.",
+      "Anda bisa bayar via Transfer Bank, QRIS / E-Wallet, COD (bayar di tempat untuk area Depok tertentu), atau checkout aman melalui toko resmi Shopee kami.",
   },
 ];
 
@@ -488,19 +362,13 @@ export function formatRupiah(amount: number): string {
 
 export function buildWhatsappOrderUrl(
   productName: string,
-  tier: PriceTier,
+  tier?: PriceTier,
   variant?: string,
   adminUrl: string = STORE_INFO.whatsappPrimaryUrl
 ): string {
   const variantText = variant ? ` [Varian: ${variant}]` : "";
-  const message = `Halo Hasanah Karimah Store, saya mau pesan ${productName}${variantText} - ${tier.label} (${tier.priceText}). Apakah stok ready?`;
-  return `${adminUrl}?text=${encodeURIComponent(message)}`;
-}
-
-export function buildBundleWhatsappUrl(
-  bundle: BundleItem,
-  adminUrl: string = STORE_INFO.whatsappPrimaryUrl
-): string {
-  const message = `Halo Hasanah Karimah Store, saya mau pesan *${bundle.name}* (${formatRupiah(bundle.price)} - Hemat ${formatRupiah(bundle.savings)}). Apakah stok ready hari ini?`;
+  const message = tier
+    ? `Halo Hasanah Karimah Store, saya mau pesan ${productName}${variantText} - ${tier.label} (${tier.priceText}). Apakah stok ready?`
+    : `Halo Hasanah Karimah Store, saya mau tanya harga dan ketersediaan stok ${productName}${variantText}.`;
   return `${adminUrl}?text=${encodeURIComponent(message)}`;
 }

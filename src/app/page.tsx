@@ -2,7 +2,6 @@ import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { CatalogSection } from "@/components/CatalogSection";
-import { BundlesSection } from "@/components/BundlesSection";
 import { FeaturesAndSteps } from "@/components/FeaturesAndSteps";
 import { TestimonialsAndFaq } from "@/components/TestimonialsAndFaq";
 import { LocationSection } from "@/components/LocationSection";
@@ -17,7 +16,6 @@ export default function HomePage() {
         <main className="flex-1">
           <HeroSection />
           <CatalogSection />
-          <BundlesSection />
           <FeaturesAndSteps />
           <TestimonialsAndFaq />
           <LocationSection />

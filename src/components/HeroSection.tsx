@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle2, MapPin, ShoppingBag, Star, Truck } from "lucide-react";
+import { CheckCircle2, MapPin, ShoppingBag, Sparkles, Truck } from "lucide-react";
 import { STORE_INFO } from "@/data/store";
 import { ShopeeIcon } from "./Icons";
 
@@ -22,7 +22,7 @@ export function HeroSection() {
           className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-blue-950/25 blur-3xl"
         />
 
-        {/* Desktop Left Product Visual (Milk pour & Yogurt cup flush from top edge) */}
+        {/* Desktop Left Product Visual */}
         <div className="pointer-events-none hidden md:block absolute inset-y-0 left-0 z-0 select-none">
           <Image
             src="/images/hero-left-dairy.png"
@@ -34,11 +34,11 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Desktop Right Product Visual (Kanzler Sosis on wooden board) */}
+        {/* Desktop Right Product Visual */}
         <div className="pointer-events-none hidden md:block absolute bottom-4 right-0 lg:right-3 z-0 w-72 lg:w-[345px] xl:w-[385px] select-none">
           <Image
             src="/images/hero-right-sausage.png"
-            alt="Kanzler Sosis Singles dan Cocktail di talenan kayu"
+            alt="Kanzler Sosis Singles dan Bakso"
             width={595}
             height={523}
             priority
@@ -48,15 +48,11 @@ export function HeroSection() {
 
         {/* Center Hero Content */}
         <div className="relative z-10 mx-auto max-w-3xl px-4 pt-8 pb-5 sm:px-6 md:py-16 lg:py-20 text-center text-white">
-          {/* Eyebrow Social Proof Pill */}
+          {/* Eyebrow Trust Badge */}
           <div className="mb-3.5 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 text-[11px] sm:text-xs font-bold tracking-wide text-blue-50 backdrop-blur-xs">
-              <span className="inline-flex items-center gap-0.5 text-amber-300">
-                <Star className="h-3.5 w-3.5 fill-amber-300" />
-                <span>4.9</span>
-              </span>
-              <span className="h-3 w-px bg-white/30" />
-              <span>Agen Resmi Depok • 3.000+ Paket Terjual</span>
+              <Sparkles className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+              <span>Reseller Resmi Cimory &amp; Kanzler • Depok</span>
             </span>
           </div>
 
@@ -65,8 +61,8 @@ export function HeroSection() {
           </h1>
 
           <p className="mx-auto mt-3.5 max-w-xl text-xs sm:text-base font-medium text-blue-50/95 leading-relaxed">
-            Stok Fresh Setiap Hari • Ecer &amp; Grosir Hemat • Bisa Mix Varian &amp;
-            Kirim Instan via WhatsApp &amp; Shopee
+            Stok Fresh Setiap Hari • Ecer &amp; Grosir Resmi • Pesan Langsung
+            via WhatsApp &amp; Shopee
           </p>
 
           {/* Location Pill Badge */}
@@ -84,7 +80,7 @@ export function HeroSection() {
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25A75B] px-6 py-3.5 text-sm sm:text-[15px] font-extrabold text-white shadow-lg shadow-slate-900/20 ring-1 ring-white/20 transition-all hover:bg-[#1E8E4C] hover:-translate-y-0.5"
             >
               <ShoppingBag className="h-4 w-4 shrink-0" />
-              <span>Belanja &amp; Pilih Paket</span>
+              <span>Lihat Katalog Produk</span>
             </a>
             <a
               href={STORE_INFO.shopeeUrl}
@@ -129,7 +125,7 @@ export function HeroSection() {
           <div className="w-[48%] max-w-[195px] -mb-1">
             <Image
               src="/images/hero-right-sausage.png"
-              alt="Kanzler Sosis Singles dan Cocktail"
+              alt="Kanzler Sosis Singles dan Bakso"
               width={595}
               height={523}
               priority
@@ -157,11 +153,10 @@ export function HeroSection() {
         </svg>
       </div>
 
-      {/* Promo Banner Strip */}
+      {/* Info Strip */}
       <div className="w-full bg-[#FDF3E3] border-b border-[#F3DEC0] px-3 sm:px-4 py-3 text-center">
         <p className="text-[11px] sm:text-sm md:text-[15px] font-extrabold tracking-wide text-[#8A4B08]">
-          🔥 PROMO GROSIR - MAKIN BANYAK MAKIN HEMAT! • BISA CAMPUR VARIAN &amp;
-          CHECKOUT GABUNGAN 🔥
+          STOK FRESH SETIAP HARI • ECER &amp; GROSIR RESMI DEPOK
         </p>
       </div>
     </section>

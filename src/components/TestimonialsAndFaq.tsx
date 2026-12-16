@@ -24,7 +24,7 @@ export function TestimonialsAndFaq() {
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-[#163A5F] shadow-2xs self-start sm:self-auto">
               <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-              <span>4.9 / 5.0 Kepuasan Pelanggan</span>
+              <span>Pelanggan &amp; Reseller Depok</span>
             </div>
           </div>
 

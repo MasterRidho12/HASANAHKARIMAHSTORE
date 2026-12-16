@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { NAV_LINKS, STORE_INFO } from "@/data/store";
-import { CowLogoIcon, ShopeeIcon, WhatsAppIcon } from "./Icons";
+import { ShopeeIcon, WhatsAppIcon } from "./Icons";
 
 export function FooterAndFloatingWa() {
   return (
@@ -10,7 +11,15 @@ export function FooterAndFloatingWa() {
             {/* Brand */}
             <div className="space-y-3">
               <div className="flex items-center gap-2.5">
-                <CowLogoIcon className="h-9 w-9 shrink-0" />
+                <div className="rounded-xl bg-white px-2 py-1 shadow-xs">
+                  <Image
+                    src="/images/logo-miss-cimory.png"
+                    alt="Logo Hasanah Karimah Store"
+                    width={240}
+                    height={207}
+                    className="h-8 w-auto object-contain"
+                  />
+                </div>
                 <span className="font-extrabold tracking-tight text-sm leading-tight">
                   HASANAH KARIMAH STORE
                 </span>

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { NAV_LINKS, STORE_INFO } from "@/data/store";
-import { CowLogoIcon, ShopeeIcon, WhatsAppIcon } from "./Icons";
+import { ShopeeIcon, WhatsAppIcon } from "./Icons";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("beranda");
@@ -34,12 +35,19 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Left: Logo + Store Name */}
+        {/* Left: Official Store Logo + Store Name */}
         <a
           href="#beranda"
           className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
         >
-          <CowLogoIcon className="h-9 w-9 sm:h-10 sm:w-10 transition-transform duration-200 group-hover:scale-105" />
+          <Image
+            src="/images/logo-miss-cimory.png"
+            alt="Logo Resmi Hasanah Karimah Store"
+            width={240}
+            height={207}
+            priority
+            className="h-10 w-auto sm:h-11 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
           <span className="flex flex-col leading-[1.12] font-extrabold tracking-tight text-[#163A5F] text-[11px] sm:text-[13px]">
             <span>HASANAH</span>
             <span>KARIMAH STORE</span>
